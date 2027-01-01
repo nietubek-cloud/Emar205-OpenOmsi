@@ -26,7 +26,8 @@ Darmowa, nieoficjalna symulacja bileterki EMAR 205 z terminalem płatniczym. Zam
 To wersja beta. Zgodność zależy od autobusu, mapy i wersji gry. Pierwszą próbę najlepiej przeprowadzić w trybie jednoosobowym.
 
 ## Instalacja
-
+(skrót)
+Wypakuj, wrzuć do folderu z openomsi, uruchom wtyczke, urucho gre, dodaj biletarke do kabiny.
 ### 1. Skopiuj pliki
 
 1. Zamknij grę i launcher. Jeśli aktualizujesz starszą wersję, najpierw [zamknij zmianę](#raporty-i-zamykanie-zmiany) i zrób kopię plików EMAR-a oraz danych wtyczki poza folderem gry.
