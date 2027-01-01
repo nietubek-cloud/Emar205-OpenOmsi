@@ -27,7 +27,7 @@ To wersja beta. Zgodność zależy od autobusu, mapy i wersji gry. Pierwszą pr�
 
 ## Instalacja
 (skrót)
-Wypakuj, wrzuć do folderu z openomsi, uruchom wtyczke, urucho gre, dodaj biletarke do kabiny.
+Wypakuj, wrzuć do folderu z openomsi, uruchom wtyczke, uruchom gre, dodaj biletarke do kabiny.
 ### 1. Skopiuj pliki
 
 1. Zamknij grę i launcher. Jeśli aktualizujesz starszą wersję, najpierw [zamknij zmianę](#raporty-i-zamykanie-zmiany) i zrób kopię plików EMAR-a oraz danych wtyczki poza folderem gry.
