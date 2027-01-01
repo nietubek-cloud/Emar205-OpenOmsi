@@ -16,23 +16,11 @@ Darmowa, nieoficjalna symulacja bileterki EMAR 205 z terminalem płatniczym. Zam
 
 [Instalacja](#instalacja) · [Pierwsze uruchomienie](#pierwsze-uruchomienie) · [Sprzedaż](#sprzedaż) · [Klawisze](#klawisze) · [Rozwiązywanie problemów](#rozwiązywanie-problemów)
 
-## Którą paczkę pobrać?
-
-W sekcji **Releases** na GitHubie odszukaj wydanie **1.3**. Rozwiń **Assets** i wybierz archiwum z tabeli. Automatyczne archiwa GitHuba o nazwie „Source code” mogą mieć inną strukturę.
-
-| Paczka | Dla kogo | Szerokość z terminalem | Głębokość |
-| --- | --- | ---: | ---: |
-| `EMAR-205-MultiMap-1.3-Lublin-Grafit-beta.zip` | Standard, do kabin z większym pulpitem | ok. 32 cm | ok. 24,6 cm |
-| `EMAR-205-1.3-Sanbus-Compact.zip` | Compact, do Sanbusa i innych ciasnych kabin | ok. 24,9 cm | ok. 19,2 cm |
-
-Obie paczki zawierają wtyczkę, czcionki i wybrany model. **Na początek wystarczy jedna paczka.** Compact ma 78% rozmiaru standardowego modelu, więc przyciski i napisy też są mniejsze. Obie wersje korzystają z tej samej taryfy i historii sprzedaży.
-
-Masz już Standard 1.3 i chcesz dodać Compact? Skopiuj tylko folder `Vehicles/EMAR_205_Compact` do folderu `Vehicles`. Możesz mieć zainstalowane oba warianty. W jednym autobusie montuj tylko jeden.
 
 ## Wymagania
 
 - [openOMSI](https://openomsi.org/) z obsługą urządzeń `.device` i wtyczek Lua. Wersję 1.3 przygotowano dla **openOMSI 0.3.69**. Klasyczne OMSI 2 uruchomione bez openOMSI nie obsługuje tego dodatku.
-- Autobus z możliwością montażu drukarki biletów i obsługi pasażerów u kierowcy.
+- Autobus z możliwością montażu drukarki biletów i obsługi pasażerów u kierowcy. // Testowano na Autosan
 - Mapa z działającą sprzedażą i co najmniej jednym biletem w lokalnej taryfie. Nie musisz instalować Projektu Lublin ani edytować plików `.otp`.
 
 To wersja beta. Zgodność zależy od autobusu, mapy i wersji gry. Pierwszą próbę najlepiej przeprowadzić w trybie jednoosobowym.
@@ -63,20 +51,17 @@ W **Ustawieniach → Rozgrywka** ustaw poniższe opcje. Nazwy angielskie ułatwi
 
 | Opcja | Zalecane ustawienie | Efekt |
 | --- | --- | --- |
-| Boarding | **The driver sells the ticket** | Kupujący czeka, aż kierowca wyda bilet. |
-| Payment | **Cash and card** | Gra wybiera gotówkę lub kartę. Do testu terminala wybierz **Card only**. |
-| The change can run out | **Wyłączone** | Brak konkretnego nominału nie blokuje automatycznej reszty. |
-| Passengers pay the exact fare | **Wyłączone** | Pasażer może zapłacić większą kwotą. Włącz tę opcję, jeśli chcesz zawsze otrzymywać odliczoną kwotę. |
+<img width="782" height="133" alt="image" src="https://github.com/user-attachments/assets/e25c90f6-f65a-485c-91d3-5cca621e85d2" />
+
 
 ### 3. Zamontuj kasę
 
 1. Uruchom grę i wczytaj autobus.
 2. Otwórz **Wyposażenie autobusu** i kliknij **+ Drukarka biletów**.
-3. Wybierz **EMAR 205** lub **EMAR 205 Compact**. Terminal jest już częścią zestawu.
+3. Wybierz **EMAR 205** 
 4. Suwakami ustaw położenie, obrót i pochylenie. Sprawdź z fotela kierowcy, czy widzisz ekran, klawiaturę, czytnik oraz obie szczeliny drukarek.
 5. Kliknij **Zamontuj i wczytaj autobus ponownie**. Powtórz montaż w każdym kolejnym modelu autobusu.
 
-**Wskazówka do Sanbusa** — ustaw Compact na wolnym fragmencie blatu po prawej stronie sterownika. Zostaw miejsce nad drukarką na wysuwany bilet oraz około 5 cm po prawej na animację karty. Sprawdź z boku, czy podstawa dotyka blatu. Jeśli fabryczna kasa przeszkadza, skorzystaj z dostępnych opcji wyposażenia pojazdu. Nie usuwaj fabrycznych plików.
 
 ## Pierwsze uruchomienie
 
