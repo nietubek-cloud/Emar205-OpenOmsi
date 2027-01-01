@@ -1,0 +1,11 @@
+E5_external
+E5_ext_mounted
+E5_ext_posShow
+E5_ext_posShowAnim
+E5_ext_showCard
+E5_ext_showLed
+E5_ext_showSlip
+E5_ext_showAmount
+E5_ext_stbyPOS
+E5_ext_statusPOS
+E5_ext_pinLight

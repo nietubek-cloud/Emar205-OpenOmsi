@@ -1,4 +1,10 @@
--- EMAR 205 / POS. Payment method is chosen by the driver.
+-- EMAR 205 2.0. Use Card only. A plugin-specified payment forces cash in 0.3.69.
+local cardPercent=50
+local retryPercent=3
+local attempt=false
+local function bare(name)
+  return name and (name:gsub("^%[[KG]%] ",""))
+end
 local total,count,card=0,0,0
 local function cents(v) return math.floor(100*(tonumber(v) or 0)+0.5) end
 -- Project Lublin tariff, EMAR order. No changes to the map files.
@@ -12,7 +18,7 @@ local tariff={
   {name="Bilet jednoprzejazdowy (w strefie płatnego parkowania)",price=1.00,lo=200,hi=1},
 }
 local function same(t,name,price)
-  return t and name and price~=nil and t.name==name:match("^%s*(.-)%s*$") and cents(t.price)==cents(price)
+  return t and name and price~=nil and t.name==bare(name):match("^%s*(.-)%s*$") and cents(t.price)==cents(price)
 end
 local function indexOf(name,price)
   for i,t in ipairs(tariff) do if same(t,name,price) then return i end end
@@ -53,7 +59,14 @@ omsi.on("passenger_ticket",function(p)
   for i,t in ipairs(pack) do
     if same(fare,t.name,t.price) then change.ticket=i;break end
   end
-  -- Leave payment unset to preserve the simulator's native card choice.
+  if omsi.var("E5_posV2")==1 then
+    local iscard=omsi.var("E5_detached")~=1 and omsi.util.random(1,100)<=cardPercent
+    change.name=(iscard and "[K] " or "[G] ")..fare.name
+    if not iscard then
+      local bills={fare.price,5,10,20,50}
+      change.payment=math.max(fare.price,bills[omsi.util.random(1,#bills)])
+    end
+  end
   applyTicket(p.id,change)
 end)
 local function matches(name,price)
@@ -297,13 +310,36 @@ local function loadDocs()
 end
 local function document(job,date)
   if not date then return "Brak daty gry" end
+  local manual=false
   if job==1 then
     local name,amount=omsi.bus.ticket_request()
+    if get("E5_posV2")==1 then
+      manual=not name or name==""
+      if manual and get("E5_bycard")==1 then return "Anuluj POS" end
+      if not manual and indexOf(name,amount)~=get("E5_idx")+1 then return "Sprawdz bilet" end
+      if get("E5_cardOrder")==1 and get("E5_pos")~=3 then return "Czekaj na karte" end
+      if get("E5_bycard")==1 and get("E5_cardOrder")~=1 then return "Anuluj POS" end
+    end
     if name and name~="" and not indexOf(name,amount) then return "Inna taryfa" end
   end
   if get("E5_lid")~=0 then return "Zamknij pokrywe" end
   if st.roll<=0 then return "Brak rolki: M 9" end
   if job==5 then return closeShift(date) end
+  if manual then
+    local ticket=tariff[get("E5_idx")+1]
+    if not ticket or cents(ticket.price)~=get("E5_unit") then return "Wybierz bilet" end
+    -- Document zero is reserved for a print without a passenger.
+    set("E5_doc",0)
+    put("E5_heading","EMAR 205   /   BILET")
+    put("E5_receipt",ticket.name)
+    put("E5_receiptprice",pricePL(cents(ticket.price)))
+    put("E5_seq","TEST")
+    more(date,0,false,false)
+    put("E5_row5","WYDRUK PROBNY")
+    put("E5_row6","BEZ PLATNOSCI")
+    set("E5_job",3)
+    return
+  end
   if not loadDocs() then return "Blad rejestru" end
   local refund=job==2
   local id=refund and get("E5_refNo") or last+1
@@ -449,6 +485,11 @@ local function process(name,price)
   if label and not indexOf(name,price) then
     label="Inna taryfa: sprawdz inne wtyczki"
   end
+  if label and get("E5_posV2")==1 then
+    if name:sub(1,4)=="[K] " then
+      label=label..(get("E5_detached")==1 and "  /  KARTA Z KOLEJKI" or "  /  KARTA")
+    elseif name:sub(1,4)=="[G] " then label=label.."  /  GOTÓWKA" end
+  end
   serve(label,price)
   if seen~=label then
     seen,settled=label,nil
@@ -468,8 +509,22 @@ omsi.every(0.1,function()
   omsi.set_var("E5_link",1)
   local pending=omsi.var("E5_pending")==1
   local name,price=omsi.bus.ticket_request()
+  local iscard=name and name:sub(1,4)=="[K] "
+  if get("E5_posV2")==1 then
+    set("E5_buyer",name and name~="" and 1 or 0)
+    set("E5_cardOrder",iscard and get("E5_detached")~=1 and 1 or 0)
+  end
   process(name,price)
+  if get("E5_posV2")==1 then
+    if not name or name=="" or not iscard then attempt=false end
+    if get("E5_pos")==2 and not attempt and iscard then
+      attempt=true
+      if omsi.util.random(1,100)<=retryPercent then set("E5_retry",1) end
+    end
+    if get("E5_pos")~=2 then set("E5_retry",0) end
+  end
   local correct=not settled and matches(name,price)
+  if get("E5_posV2")==1 and (get("E5_bycard")==1)~=(get("E5_cardOrder")==1) then correct=false end
   omsi.set_var("E5_matched",correct and (omsi.var("E5_posIndex")+1) or 0)
   if not pending then serial=nil return end
   local id=omsi.var("E5_issue")
@@ -495,7 +550,7 @@ omsi.on("ticket_sold",function(name,price)
   local paid=ours and omsi.var("E5_bycard")==1
   if ours then
     finish(1)
-    settled=true
+    settled=true;attempt=false
     desk.sold=true; desk.pos=paid
     -- The POS selection does not set the game's payment type. Native card
     -- sales owe zero. Let the engine settle any outstanding cash balance.

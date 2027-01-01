@@ -1,0 +1,19 @@
+[friendlyname]
+EMAR
+POS 205
+PL
+
+[model]
+Model\Remote.cfg
+
+[varnamelist]
+1
+Script\Remote_var.txt
+
+[stringvarnamelist]
+1
+Script\Remote_str.txt
+
+[script]
+1
+Script\Remote.osc

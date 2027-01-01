@@ -1,0 +1,5 @@
+E5_posAmount
+E5_posPaid
+E5_posNum
+E5_clock
+E5_standby
