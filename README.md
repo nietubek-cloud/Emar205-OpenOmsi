@@ -21,9 +21,8 @@ Bileterka 3D z terminalem płatniczym do **openOMSI 0.3.69**. Wersja Standard ko
 5. W **Ustawieniach → Rozgrywka** ustaw poniższe opcje.
 =======
 
-<img width="938" height="663" alt="image" src="https://github.com/user-attachments/assets/da5df6da-9345-4ace-9928-0e69880deb5c" />
-<img width="823" height="585" alt="image" src="https://github.com/user-attachments/assets/9f68dd34-038a-495d-be0f-06770138a9b2" />
-https://youtu.be/FVKqijIx9cc
+<img width="1063" height="744" alt="image" src="https://github.com/user-attachments/assets/7775c906-5414-49b5-8cfc-f27a86a9d7d6" />
+
 
 
 
