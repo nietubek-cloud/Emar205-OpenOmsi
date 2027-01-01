@@ -2,6 +2,12 @@
 
 **MultiMap 1.3 beta · Taryfa z Projektu Lublin · Standard i Compact**
 
+
+<img width="938" height="663" alt="image" src="https://github.com/user-attachments/assets/da5df6da-9345-4ace-9928-0e69880deb5c" />
+<img width="823" height="585" alt="image" src="https://github.com/user-attachments/assets/9f68dd34-038a-495d-be0f-06770138a9b2" />
+
+
+
 Darmowa, nieoficjalna symulacja bileterki EMAR 205 z terminalem płatniczym. Zamontuj ją w kabinie, otwórz zmianę i sprzedawaj bilety pasażerom. Kasę obsługujesz myszą, klikając ekran, klawisze i wydruk w modelu 3D.
 
 > **Pierwsza sprzedaż**  
